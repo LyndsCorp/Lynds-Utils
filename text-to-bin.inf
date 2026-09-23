@@ -1,0 +1,19 @@
+#!/usr/bin/infernal
+
+flags (0, #flags independientes de su posición
+    --help { #flag de ayuda
+        print("Para API: Escribe como primer argumento entre comillas el texto que quieres directamente.")
+        print("Sin comillas, solo se contará la última palabra")
+        exit(0) #termina la ejecución del script
+    }
+
+    * { #argumento por defecto
+        texto = $_ #la variable `_` contiene lo que se dijo en el flag.
+    }
+)
+
+if not texto then #si la variable no existe, que se define en el * del flags. entonces pedimos el texto
+    texto = input("Dime el texto: ") #lo pide desde la terminal
+fi
+
+print(binbytes(texto)) #lo imprime pasado a binario
