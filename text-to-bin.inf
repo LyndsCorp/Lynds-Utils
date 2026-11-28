@@ -16,4 +16,21 @@ if not texto then #si la variable no existe, que se define en el * del flags. en
     texto = input("Dime el texto: ") #lo pide desde la terminal
 fi
 
-print(binbytes(texto)) #lo imprime pasado a binario
+try # Bloque try de pruebas
+    import bytes # Importamos la librería bytes
+    print(bytes.bin(texto)) #lo imprime pasado a binario
+    exit(0) # Devuelve código de salida 0 si todo sale bien
+catch
+    try
+        print(binbytes(texto)) #lo imprime pasado a binario
+        exit(0) # Devuelve código de salida 0 si todo sale bien
+    catch
+        error( # print, pero en stderr (canal 2)
+            color("red") + #añade el color rojo
+            "No se pudo pasar a binario. No tienes la librería bytes instalada ni tienes el builtin binbytes (eliminado en la versión 1.43)"
+        ) #cierra el error()
+        exit(1) # Devuelve código de salida 1 si algo sale mal
+     fi
+fi
+
+
